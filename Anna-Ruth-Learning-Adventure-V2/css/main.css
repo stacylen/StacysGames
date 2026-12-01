@@ -1,0 +1,232 @@
+:root {
+  color-scheme: light;
+  --bg: #f5fbff;
+  --panel: #ffffff;
+  --ink: #1d2a35;
+  --accent: #ff6f61;
+  --accent-2: #3abf98;
+  --accent-3: #ffca3a;
+  --good: #1f9d55;
+  --warn: #f59e0b;
+  --shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  background: radial-gradient(circle at top, #fff8cc, var(--bg) 40%, #d7efff);
+  color: var(--ink);
+}
+
+.app-shell {
+  min-height: 100dvh;
+  padding: 0.8rem 0.8rem 1.2rem;
+  max-width: 62rem;
+  margin: 0 auto;
+}
+
+.top-bar {
+  background: var(--panel);
+  border-radius: 1.2rem;
+  box-shadow: var(--shadow);
+  padding: 0.9rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.3rem, 3.8vw, 2rem);
+  line-height: 1.2;
+}
+
+.streak-display {
+  margin-top: 0.6rem;
+  display: flex;
+  gap: 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.narrator-panel {
+  margin-top: 0.8rem;
+  background: #ffeef6;
+  border: 0.2rem solid #ffbad8;
+  border-radius: 1rem;
+  padding: 0.8rem;
+  box-shadow: var(--shadow);
+  font-size: clamp(1rem, 3.4vw, 1.2rem);
+}
+
+.phase-menu {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.phase-button {
+  border: none;
+  border-radius: 1rem;
+  background: linear-gradient(160deg, #fff, #dff3ff);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  min-height: 5.2rem;
+  padding: 0.8rem;
+  font-size: clamp(1rem, 2.8vw, 1.15rem);
+  font-weight: 800;
+  text-align: left;
+}
+
+.phase-button small {
+  display: block;
+  margin-top: 0.25rem;
+  font-weight: 600;
+  color: #355069;
+}
+
+.activity-panel {
+  margin-top: 0.8rem;
+  background: var(--panel);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  padding: 0.8rem;
+}
+
+.activity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.activity-header h2 {
+  margin: 0;
+  font-size: clamp(1.15rem, 3.2vw, 1.5rem);
+}
+
+.secondary-button,
+.sound-button,
+.choice-button {
+  border: none;
+  border-radius: 0.9rem;
+  padding: 0.8rem 1rem;
+  font-size: clamp(1rem, 3.2vw, 1.15rem);
+  font-weight: 800;
+}
+
+.secondary-button {
+  background: #e8f2ff;
+}
+
+.activity-card {
+  margin-top: 0.8rem;
+}
+
+.prompt {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.15rem, 3.6vw, 1.4rem);
+  font-weight: 800;
+}
+
+.media-stage {
+  border-radius: 1rem;
+  background: #f3fbff;
+  border: 0.2rem solid #bae4ff;
+  padding: 0.7rem;
+}
+
+#activityImage {
+  width: 100%;
+  max-height: 15rem;
+  object-fit: contain;
+  border-radius: 0.8rem;
+  background: #fff;
+}
+
+.media-placeholder {
+  min-height: 8rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 0.8rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #34516a;
+  background: repeating-linear-gradient(
+    -45deg,
+    #e8f6ff,
+    #e8f6ff 0.8rem,
+    #d8efff 0.8rem,
+    #d8efff 1.6rem
+  );
+  border-radius: 0.8rem;
+}
+
+.sound-button {
+  margin-top: 0.7rem;
+  width: 100%;
+  background: linear-gradient(160deg, #fff2a1, #ffd25f);
+}
+
+.choice-grid {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.choice-button {
+  min-height: 4.1rem;
+  background: linear-gradient(160deg, #fff, #d7f0ff);
+  box-shadow: var(--shadow);
+}
+
+.choice-button.correct {
+  background: linear-gradient(160deg, #d8ffe1, #8ff0b1);
+}
+
+.choice-button.incorrect {
+  background: linear-gradient(160deg, #fff8d8, #ffe8ad);
+}
+
+.hidden {
+  display: none;
+}
+
+#celebrationLayer {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.burst {
+  position: absolute;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  animation: pop 900ms ease-out forwards;
+}
+
+@keyframes pop {
+  from {
+    transform: translateY(0) scale(0.7);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-11rem) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 740px) {
+  .phase-menu {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .choice-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
