@@ -1,15 +1,12 @@
-# Anna Ruth Zoo
+# Anna Ruth's Big Day at the Zoo
 
-Project assets are organized by type. The playable entry point is `index.html`.
-
-- `images/animals/` animal photos
-- `images/characters/` character art
-- `images/backgrounds/` backgrounds
-- `images/ui/` interface images
-- `audio/narration/` spoken narration
-- `audio/music/` music
-- `audio/sound-effects/` applause, bells, whistles, etc.
-- `css/` stylesheets
-- `js/` game logic
-- `data/` game data
+## Structure
+- `index.html` page structure
+- `css/style.css` presentation and responsive layout
+- `js/game.js` game logic, speech, scoring, and celebrations
+- `images/animals/` realistic animal photographs
+- `audio/` future narration, music, and sound effects
+- `data/` future animal/question data
 - `docs/` project notes
+
+Phase 1 uses animal-specific counting prompts. Phase 2 currently uses the supplied real crow photo first and placeholders for animals awaiting photographs.
