@@ -1,0 +1,167 @@
+{
+  "title": "Anna Ruth's Big Learning Adventure",
+  "narrator": {
+    "intro": "Hi Anna Ruth! Your learning safari is ready!",
+    "successLines": [
+      "Fantastic! You found the right answer!",
+      "Hooray! High-five and confetti time!",
+      "Yes! You are an amazing explorer!"
+    ],
+    "retryLines": [
+      "Good try, Anna Ruth. Let's look again!",
+      "Nice effort! Let's check one more time!",
+      "You are doing great. Try another choice!"
+    ]
+  },
+  "phases": [
+    {
+      "id": "counting",
+      "title": "Phase 1: Counting",
+      "subtitle": "Count specific animals",
+      "activities": [
+        {
+          "id": "count-lions-1",
+          "prompt": "Anna Ruth, how many lions do you see?",
+          "image": {
+            "src": "./images/animals/lion-group-placeholder.png",
+            "alt": "A group of lions"
+          },
+          "choices": ["2", "3", "4"],
+          "correctChoice": "3"
+        }
+      ]
+    },
+    {
+      "id": "animal-id",
+      "title": "Phase 2: Animal Identification",
+      "subtitle": "Choose the correct animal",
+      "activities": [
+        {
+          "id": "identify-crow-1",
+          "prompt": "Which one is the crow?",
+          "image": {
+            "src": "./images/animals/crow-placeholder.png",
+            "alt": "Crow image placeholder"
+          },
+          "choices": ["Crow", "Parakeet"],
+          "correctChoice": "Crow"
+        }
+      ]
+    },
+    {
+      "id": "animal-sounds",
+      "title": "Phase 3: Animal Sounds",
+      "subtitle": "Play a sound and identify the animal",
+      "activities": [
+        {
+          "id": "sound-lion-1",
+          "prompt": "Press play. Which animal makes this sound?",
+          "audio": {
+            "src": "./audio/animals/lion-roar-placeholder.mp3",
+            "label": "Lion roar"
+          },
+          "choices": ["Lion", "Cow"],
+          "correctChoice": "Lion"
+        }
+      ]
+    },
+    {
+      "id": "colors",
+      "title": "Phase 4: Colors",
+      "subtitle": "Find colors on vehicles and objects",
+      "activities": [
+        {
+          "id": "color-bulldozer-yellow-1",
+          "prompt": "Touch the yellow bulldozer.",
+          "image": {
+            "src": "./images/vehicles/bulldozer-yellow-placeholder.png",
+            "alt": "Yellow bulldozer image"
+          },
+          "choices": ["Yellow bulldozer", "Blue bulldozer"],
+          "correctChoice": "Yellow bulldozer"
+        }
+      ]
+    },
+    {
+      "id": "vehicles",
+      "title": "Phase 5: Vehicles & Machines",
+      "subtitle": "Learn trucks, buses, and bikes",
+      "activities": [
+        {
+          "id": "vehicle-school-bus-1",
+          "prompt": "Which vehicle is the school bus?",
+          "image": {
+            "src": "./images/vehicles/school-bus-placeholder.png",
+            "alt": "School bus image placeholder"
+          },
+          "choices": ["School bus", "Unicycle"],
+          "correctChoice": "School bus"
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Phase 6: Gentle Safety",
+      "subtitle": "Safe choices with grown-ups",
+      "activities": [
+        {
+          "id": "safety-rattlesnake-1",
+          "prompt": "If you see a rattlesnake, what is the safe choice?",
+          "image": {
+            "src": "./images/animals/rattlesnake-placeholder.png",
+            "alt": "Rattlesnake image placeholder"
+          },
+          "choices": ["Stay back and tell a grown-up", "Try to touch it"],
+          "correctChoice": "Stay back and tell a grown-up",
+          "cautionTone": true
+        }
+      ]
+    }
+  ],
+  "masterAnimals": [
+    "Dog",
+    "Cat",
+    "Lion",
+    "Hippopotamus",
+    "Rhinoceros",
+    "Elephant",
+    "Tiger",
+    "Monkey",
+    "Horse",
+    "Cow",
+    "Chicken",
+    "Turkey",
+    "Donkey",
+    "Gorilla",
+    "Squirrel",
+    "Raccoon",
+    "Opossum",
+    "Deer with antlers",
+    "Baby calf",
+    "Foal",
+    "Ox",
+    "Coyote",
+    "Wolf",
+    "Hedgehog",
+    "Grizzly bear",
+    "Salmon",
+    "Whale",
+    "Shark",
+    "Spider",
+    "Wasp",
+    "Rattlesnake",
+    "Crow"
+  ],
+  "vehiclesMasterList": [
+    "Car",
+    "Pickup truck",
+    "Dump truck",
+    "Bulldozer",
+    "Road grader",
+    "18-wheeler",
+    "Bicycle",
+    "Unicycle",
+    "School bus",
+    "City bus"
+  ]
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Anna Ruth's Big Learning Adventure</title>
+    <link rel="stylesheet" href="./css/main.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <h1>Anna Ruth's Big Learning Adventure</h1>
+        <div class="streak-display" aria-live="polite">
+          <span>Streak: <strong id="streakValue">0</strong></span>
+          <span>Best: <strong id="bestStreakValue">0</strong></span>
+        </div>
+      </header>
+
+      <main>
+        <section class="narrator-panel" aria-live="polite">
+          <p id="narratorText">Hi Anna Ruth! Pick an adventure phase and let's play!</p>
+        </section>
+
+        <section class="phase-menu" id="phaseMenu" aria-label="Learning Phases"></section>
+
+        <section class="activity-panel hidden" id="activityPanel" aria-live="polite">
+          <div class="activity-header">
+            <h2 id="phaseTitle"></h2>
+            <button type="button" class="secondary-button" id="backToMenuButton">Back to Phases</button>
+          </div>
+
+          <article class="activity-card">
+            <p class="prompt" id="promptText"></p>
+
+            <div class="media-stage">
+              <img id="activityImage" alt="" class="hidden" />
+              <div id="mediaPlaceholder" class="media-placeholder">Media placeholder</div>
+              <button type="button" class="sound-button hidden" id="playSoundButton">Play Sound</button>
+            </div>
+
+            <div id="choiceGrid" class="choice-grid"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div id="celebrationLayer" aria-hidden="true"></div>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
