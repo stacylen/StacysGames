@@ -22,7 +22,7 @@ const fallbackModel = {
         {
           id: "count-lions-1",
           prompt: "Anna Ruth, how many lions do you see?",
-          image: { src: "./images/animals/lion-group-placeholder.png", alt: "A group of lions" },
+          image: { src: "./images/ui/media-placeholder.svg", alt: "A group of lions" },
           choices: ["2", "3", "4"],
           correctChoice: "3",
         },
@@ -64,7 +64,7 @@ const fallbackModel = {
         {
           id: "color-yellow-bulldozer-1",
           prompt: "Touch the yellow bulldozer.",
-          image: { src: "./images/vehicles/bulldozer-yellow-placeholder.png", alt: "Bulldozer image" },
+          image: { src: "./images/ui/media-placeholder.svg", alt: "Bulldozer image" },
           choices: ["Yellow Bulldozer", "Blue Bulldozer"],
           correctChoice: "Yellow Bulldozer",
         },
@@ -78,7 +78,7 @@ const fallbackModel = {
         {
           id: "vehicle-school-bus-1",
           prompt: "Which one is the school bus?",
-          image: { src: "./images/vehicles/school-bus-placeholder.png", alt: "School bus image" },
+          image: { src: "./images/ui/media-placeholder.svg", alt: "School bus image" },
           choices: ["School bus", "Unicycle"],
           correctChoice: "School bus",
         },
@@ -92,7 +92,7 @@ const fallbackModel = {
         {
           id: "safety-rattlesnake-1",
           prompt: "If you see a rattlesnake, what should you do?",
-          image: { src: "./images/animals/rattlesnake-placeholder.png", alt: "Rattlesnake image" },
+          image: { src: "./images/ui/media-placeholder.svg", alt: "Rattlesnake image" },
           choices: ["Stay back and tell a grown-up", "Try to touch it"],
           correctChoice: "Stay back and tell a grown-up",
           cautionTone: true,

@@ -28,11 +28,15 @@
             <h2 id="phaseTitle"></h2>
             <button type="button" class="secondary-button" id="backToMenuButton">Back to Phases</button>
           </div>
+          <div class="activity-nav hidden" id="activityNav">
+            <p id="activityCounterText" class="activity-counter">1 / 1</p>
+          </div>
 
           <article class="activity-card">
             <p class="prompt" id="promptText"></p>
 
             <div class="media-stage">
+              <div id="countingGallery" class="counting-gallery hidden" aria-label="Count the animals"></div>
               <img id="activityImage" alt="" class="hidden" />
               <div id="mediaPlaceholder" class="media-placeholder">Media placeholder</div>
               <button type="button" class="sound-button hidden" id="playSoundButton">Play Sound</button>

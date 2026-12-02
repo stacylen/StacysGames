@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Activity image placeholder</title>
+  <desc id="desc">Friendly placeholder card while approved image is pending.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#e8f6ff" />
+      <stop offset="100%" stop-color="#d8efff" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1200" height="800" fill="url(#bg)" />
+  <rect x="80" y="80" width="1040" height="640" rx="40" fill="#ffffff" stroke="#bae4ff" stroke-width="12" />
+  <text x="600" y="360" text-anchor="middle" font-family="Trebuchet MS, Segoe UI, Arial, sans-serif" font-size="54" fill="#2f4d66" font-weight="700">
+    Image Coming Soon
+  </text>
+  <text x="600" y="430" text-anchor="middle" font-family="Trebuchet MS, Segoe UI, Arial, sans-serif" font-size="34" fill="#3e617d">
+    Safe, child-friendly media placeholder
+  </text>
+</svg>
