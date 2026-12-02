@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Anna Ruth's Big Learning Adventure</title>
-    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/main.css?v=20261203b" />
   </head>
   <body>
     <div class="app-shell">
@@ -19,6 +19,19 @@
       <main>
         <section class="narrator-panel" aria-live="polite">
           <p id="narratorText">Hi Anna Ruth! Pick an adventure phase and let's play!</p>
+          <button type="button" class="unlock-audio-button" id="unlockAudioButton">Tap to Start with Sound</button>
+          <button type="button" class="unlock-audio-button test-audio-button" id="testDogBarkButton">TEST DOG BARK</button>
+          <section class="audio-diagnostics" aria-live="polite" id="audioDiagnostics">
+            <h3>Audio Diagnostic</h3>
+            <p><strong>AudioContext state:</strong> <span id="diagAudioContextState">not-created</span></p>
+            <p><strong>audio-unlocked:</strong> <span id="diagAudioUnlocked">false</span></p>
+            <p><strong>current audio file:</strong> <span id="diagCurrentAudioPath">none</span></p>
+            <p><strong>file load:</strong> <span id="diagFileLoad">idle</span></p>
+            <p><strong>play() result:</strong> <span id="diagPlayResult">idle</span></p>
+            <p><strong>playback error:</strong> <span id="diagPlaybackError">none</span></p>
+            <p><strong>volume:</strong> <span id="diagVolume">n/a</span></p>
+            <p><strong>muted:</strong> <span id="diagMuted">n/a</span></p>
+          </section>
         </section>
 
         <section class="phase-menu" id="phaseMenu" aria-label="Learning Phases"></section>
@@ -42,6 +55,7 @@
               <button type="button" class="sound-button hidden" id="playSoundButton">Play Sound</button>
             </div>
 
+            <div id="feedbackBubble" class="feedback-bubble hidden" role="status" aria-live="assertive"></div>
             <div id="choiceGrid" class="choice-grid"></div>
           </article>
         </section>
@@ -49,6 +63,6 @@
     </div>
 
     <div id="celebrationLayer" aria-hidden="true"></div>
-    <script type="module" src="./js/app.js"></script>
+    <script type="module" src="./js/app.js?v=20261203b"></script>
   </body>
 </html>

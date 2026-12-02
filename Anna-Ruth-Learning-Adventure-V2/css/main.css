@@ -60,6 +60,51 @@ h1 {
   font-size: clamp(1rem, 3.4vw, 1.2rem);
 }
 
+.unlock-audio-button {
+  margin-top: 0.6rem;
+  width: 100%;
+  border: none;
+  border-radius: 0.95rem;
+  min-height: 3.9rem;
+  font-size: clamp(1.05rem, 3.8vw, 1.3rem);
+  font-weight: 900;
+  color: #23395d;
+  background: linear-gradient(160deg, #fff79c, #ffd45e);
+  border: 0.18rem solid #ffb81c;
+  box-shadow: var(--shadow);
+}
+
+.unlock-audio-button.unlocked {
+  background: linear-gradient(160deg, #dafbe8, #b0f2c8);
+  border-color: #53c271;
+}
+
+.test-audio-button {
+  margin-top: 0.5rem;
+  background: linear-gradient(160deg, #c8efff, #8fd8ff);
+  border-color: #3f94c7;
+}
+
+.audio-diagnostics {
+  margin-top: 0.7rem;
+  background: #fff;
+  border: 0.18rem solid #a7d8f8;
+  border-radius: 0.85rem;
+  padding: 0.65rem 0.7rem;
+}
+
+.audio-diagnostics h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  color: #23395d;
+}
+
+.audio-diagnostics p {
+  margin: 0.2rem 0;
+  font-size: 0.94rem;
+  word-break: break-word;
+}
+
 .phase-menu {
   margin-top: 0.9rem;
   display: grid;
@@ -233,7 +278,10 @@ h1 {
 .sound-button {
   margin-top: 0.7rem;
   width: 100%;
+  min-height: 4.7rem;
+  font-size: clamp(1.15rem, 4vw, 1.45rem);
   background: linear-gradient(160deg, #fff2a1, #ffd25f);
+  border: 0.18rem solid #ffb81c;
 }
 
 .choice-grid {
@@ -272,8 +320,20 @@ h1 {
   background: linear-gradient(160deg, #d8ffe1, #8ff0b1);
 }
 
-.choice-button.incorrect {
-  background: linear-gradient(160deg, #fff8d8, #ffe8ad);
+.choice-button.incorrect,
+.counting-mode .choice-button.incorrect {
+  background: linear-gradient(160deg, #ffd8dc, #ff9fb0);
+  border: 0.3rem solid #e8445e;
+  color: #7a1328;
+  opacity: 0.75;
+  animation: wrongWiggle 600ms ease-in-out;
+}
+
+.choice-button.correct,
+.counting-mode .choice-button.correct {
+  background: linear-gradient(160deg, #d8ffe1, #6fe39b);
+  border: 0.3rem solid #2fbf71;
+  transform: scale(1.06);
 }
 
 .hidden {
@@ -326,6 +386,10 @@ h1 {
   animation: questionSlide 220ms ease-in;
 }
 
+.activity-panel.retry-pop {
+  animation: retryPulse 420ms ease-out;
+}
+
 @keyframes successPulse {
   0% {
     transform: scale(1);
@@ -334,6 +398,21 @@ h1 {
   50% {
     transform: scale(1.01);
     box-shadow: 0 0 0.9rem rgba(255, 202, 58, 0.7);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: var(--shadow);
+  }
+}
+
+@keyframes retryPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: var(--shadow);
+  }
+  45% {
+    transform: scale(1.005);
+    box-shadow: 0 0 1rem rgba(242, 106, 125, 0.55);
   }
   100% {
     transform: scale(1);
@@ -350,6 +429,81 @@ h1 {
     opacity: 1;
     transform: translateX(0);
   }
+}
+
+@keyframes wrongWiggle {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  15% {
+    transform: translateX(-12px) rotate(-4deg);
+  }
+  30% {
+    transform: translateX(12px) rotate(4deg);
+  }
+  45% {
+    transform: translateX(-9px) rotate(-3deg);
+  }
+  60% {
+    transform: translateX(9px) rotate(3deg);
+  }
+  75% {
+    transform: translateX(-4px) rotate(-1deg);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+.feedback-bubble {
+  margin: 0.8rem auto 0;
+  padding: 0.75rem 1.1rem;
+  max-width: 34rem;
+  border-radius: 1.6rem;
+  font-size: clamp(1.35rem, 5vw, 1.9rem);
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.2;
+  box-shadow: var(--shadow);
+}
+
+.feedback-bubble .feedback-icon {
+  display: block;
+  font-size: clamp(2.4rem, 9vw, 3.4rem);
+  line-height: 1;
+  margin-bottom: 0.2rem;
+}
+
+.feedback-bubble.try-again {
+  background: linear-gradient(160deg, #fff1f3, #ffc9d2);
+  border: 0.25rem solid #f26a7d;
+  color: #8a1f35;
+  animation: bubbleBounceIn 520ms cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.feedback-bubble.great-job {
+  background: linear-gradient(160deg, #eafff0, #a9f5c4);
+  border: 0.25rem solid #2fbf71;
+  color: #135c33;
+  animation: bubbleBounceIn 520ms cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+@keyframes bubbleBounceIn {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.choice-button.incorrect::after {
+  content: " 🙈";
 }
 
 @media (min-width: 740px) {
