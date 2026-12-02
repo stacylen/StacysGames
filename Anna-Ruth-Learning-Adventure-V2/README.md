@@ -18,6 +18,22 @@ This foundation includes:
 - Streak tracking and milestone celebrations
 - Graceful fallbacks for missing image/audio assets
 
+## Checkpoint status: kid-friendly gameplay and working audio
+
+Working now:
+
+- "Tap to Start with Sound" unlocks browser audio from a direct tap; answer and "Hear the Animal" taps also unlock audio.
+- Animal sounds play through Web Audio with automatic loudness boost plus a limiter, so quiet recordings (horse, lion, crow, chicken, cat) are audible.
+- Phase 1 Counting: large animal photo cards, randomized answers, auto-advance after a correct answer, double-tap lock, big phase-complete celebration.
+- Wrong answers in every phase: pink "Not quite! Good try!" bubble, shaking button, gentle two-note cue (no buzzer), and no advancing.
+- Phase 2 Animal ID and Phase 3 Animal Sounds use the approved photos and sounds.
+
+Known incomplete (intentionally not filled in this checkpoint):
+
+- **Phase 4 Colors**: has only one activity, uses a placeholder image, and has no sound.
+- **Phase 5 Vehicles & Machines**: has only one activity, uses a placeholder image, and has no sound.
+- The temporary "TEST DOG BARK" button and Audio Diagnostic panel are still visible and should be removed or hidden in a later pass.
+
 ## Folder structure
 
 ```text

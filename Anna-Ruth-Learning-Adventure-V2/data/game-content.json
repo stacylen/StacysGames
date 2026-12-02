@@ -201,13 +201,17 @@
         {
           "id": "sound-dog-1",
           "prompt": "Press play. Which animal makes this sound?",
+          "image": {
+            "src": "./images/animals/dog-mcpig.jpg",
+            "alt": "Dog"
+          },
           "audio": {
             "src": "./audio/animals/dog-bark-kwahmah-277058.mp3",
             "label": "Dog bark",
             "clip": {
               "startSeconds": 0.0,
               "endSeconds": 0.37,
-              "volume": 0.66,
+              "volume": 0.95,
               "fadeInMs": 50,
               "fadeOutMs": 120
             }
@@ -218,13 +222,17 @@
         {
           "id": "sound-cat-1",
           "prompt": "Press play. Which animal makes this sound?",
+          "image": {
+            "src": "./images/animals/cat-domestic-portrait.jpg",
+            "alt": "Cat"
+          },
           "audio": {
             "src": "./audio/animals/cat-meow-383427.mp3",
             "label": "Cat meow",
             "clip": {
-              "startSeconds": 0.1,
-              "endSeconds": 2.4,
-              "volume": 0.6,
+              "startSeconds": 0.0,
+              "endSeconds": 3.0,
+              "volume": 0.95,
               "fadeInMs": 100,
               "fadeOutMs": 180
             }
@@ -235,14 +243,18 @@
         {
           "id": "sound-lion-1",
           "prompt": "Press play. Which animal makes this sound?",
+          "image": {
+            "src": "./images/animals/lion-african-tasshu113.jpg",
+            "alt": "Lion"
+          },
           "audio": {
             "src": "./audio/animals/lion-roar-bkyte-510476.mp3",
             "label": "Lion roar",
             "clip": {
-              "startSeconds": 0.15,
-              "endSeconds": 2.8,
-              "volume": 0.52,
-              "fadeInMs": 130,
+              "startSeconds": 0.3,
+              "endSeconds": 2.6,
+              "volume": 1.0,
+              "fadeInMs": 0,
               "fadeOutMs": 220
             }
           },
@@ -252,13 +264,17 @@
         {
           "id": "sound-elephant-1",
           "prompt": "Press play. Which animal makes this sound?",
+          "image": {
+            "src": "./images/animals/elephant-averain.jpg",
+            "alt": "Elephant"
+          },
           "audio": {
             "src": "./audio/animals/elephant-trumpet-527845.mp3",
             "label": "Elephant trumpet",
             "clip": {
               "startSeconds": 0.0,
               "endSeconds": 1.9,
-              "volume": 0.56,
+              "volume": 0.95,
               "fadeInMs": 100,
               "fadeOutMs": 180
             }
@@ -269,13 +285,17 @@
         {
           "id": "sound-cow-1",
           "prompt": "Press play. Which animal makes this sound?",
+          "image": {
+            "src": "./images/animals/cow-orangeaurochs.jpg",
+            "alt": "Cow"
+          },
           "audio": {
             "src": "./audio/animals/cow-moo-233134.mp3",
             "label": "Cow moo",
             "clip": {
               "startSeconds": 0.2,
               "endSeconds": 2.4,
-              "volume": 0.6,
+              "volume": 0.9,
               "fadeInMs": 110,
               "fadeOutMs": 180
             }
@@ -286,14 +306,18 @@
         {
           "id": "sound-horse-1",
           "prompt": "Press play. Which animal makes this sound?",
+          "image": {
+            "src": "./images/animals/horse-marilynjane.jpg",
+            "alt": "Horse"
+          },
           "audio": {
             "src": "./audio/animals/horse-neigh-322450.mp3",
             "label": "Horse neigh",
             "clip": {
               "startSeconds": 0.0,
-              "endSeconds": 0.86,
-              "volume": 0.6,
-              "fadeInMs": 70,
+              "endSeconds": 0.9,
+              "volume": 1.0,
+              "fadeInMs": 0,
               "fadeOutMs": 120
             }
           },
@@ -303,13 +327,17 @@
         {
           "id": "sound-chicken-1",
           "prompt": "Press play. Which animal makes this sound?",
+          "image": {
+            "src": "./images/animals/chicken-archer10.jpg",
+            "alt": "Chicken"
+          },
           "audio": {
             "src": "./audio/animals/chicken-cluck-572955.mp3",
             "label": "Chicken cluck",
             "clip": {
-              "startSeconds": 0.15,
-              "endSeconds": 2.4,
-              "volume": 0.56,
+              "startSeconds": 0.8,
+              "endSeconds": 3.6,
+              "volume": 1.0,
               "fadeInMs": 100,
               "fadeOutMs": 180
             }
@@ -320,13 +348,17 @@
         {
           "id": "sound-turkey-1",
           "prompt": "Press play. Which animal makes this sound?",
+          "image": {
+            "src": "./images/animals/turkey-lwolfartist.jpg",
+            "alt": "Turkey"
+          },
           "audio": {
             "src": "./audio/animals/turkey-gobble-233123.mp3",
             "label": "Turkey gobble",
             "clip": {
               "startSeconds": 0.0,
               "endSeconds": 0.95,
-              "volume": 0.55,
+              "volume": 0.95,
               "fadeInMs": 65,
               "fadeOutMs": 120
             }
@@ -337,13 +369,17 @@
         {
           "id": "sound-donkey-1",
           "prompt": "Press play. Which animal makes this sound?",
+          "image": {
+            "src": "./images/animals/donkey-city-of-toronto.jpg",
+            "alt": "Donkey"
+          },
           "audio": {
             "src": "./audio/animals/donkey-bray-felix-blume.mp3",
             "label": "Donkey bray",
             "clip": {
               "startSeconds": 1.0,
               "endSeconds": 4.9,
-              "volume": 0.6,
+              "volume": 0.9,
               "fadeInMs": 120,
               "fadeOutMs": 220
             }
@@ -354,13 +390,17 @@
         {
           "id": "sound-crow-1",
           "prompt": "Press play. Which animal makes this sound?",
+          "image": {
+            "src": "./images/animals/user-supplied/crow-user-supplied.jpg",
+            "alt": "Crow"
+          },
           "audio": {
             "src": "./audio/animals/crow-american-xc110263.mp3",
             "label": "Crow caw",
             "clip": {
-              "startSeconds": 0.3,
-              "endSeconds": 3.8,
-              "volume": 0.57,
+              "startSeconds": 8.4,
+              "endSeconds": 10.3,
+              "volume": 1.0,
               "fadeInMs": 110,
               "fadeOutMs": 180
             }
@@ -422,7 +462,7 @@
             "clip": {
               "startSeconds": 0.2,
               "endSeconds": 1.5,
-              "volume": 0.4,
+              "volume": 0.45,
               "fadeInMs": 120,
               "fadeOutMs": 260
             }

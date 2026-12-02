@@ -22,9 +22,37 @@ const fallbackModel = {
         {
           id: "count-lions-1",
           prompt: "Anna Ruth, how many lions do you see?",
-          image: { src: "./images/ui/media-placeholder.svg", alt: "A group of lions" },
+          countingSet: { imageSrc: "./images/animals/lion-african-tasshu113.jpg", imageAlt: "Lion", count: 3 },
           choices: ["2", "3", "4"],
           correctChoice: "3",
+        },
+        {
+          id: "count-cows-1",
+          prompt: "Anna Ruth, how many cows do you see?",
+          countingSet: { imageSrc: "./images/animals/cow-orangeaurochs.jpg", imageAlt: "Cow", count: 2 },
+          choices: ["1", "2", "3"],
+          correctChoice: "2",
+        },
+        {
+          id: "count-elephants-1",
+          prompt: "Anna Ruth, how many elephants do you see?",
+          countingSet: { imageSrc: "./images/animals/elephant-averain.jpg", imageAlt: "Elephant", count: 4 },
+          choices: ["3", "4", "5"],
+          correctChoice: "4",
+        },
+        {
+          id: "count-dogs-1",
+          prompt: "Anna Ruth, how many dogs do you see?",
+          countingSet: { imageSrc: "./images/animals/dog-mcpig.jpg", imageAlt: "Dog", count: 1 },
+          choices: ["1", "2", "3"],
+          correctChoice: "1",
+        },
+        {
+          id: "count-turkeys-1",
+          prompt: "Anna Ruth, how many turkeys do you see?",
+          countingSet: { imageSrc: "./images/animals/turkey-lwolfartist.jpg", imageAlt: "Turkey", count: 5 },
+          choices: ["3", "4", "5"],
+          correctChoice: "5",
         },
       ],
     },
@@ -34,11 +62,11 @@ const fallbackModel = {
       subtitle: "Pick the right animal",
       activities: [
         {
-          id: "id-crow-parakeet-1",
-          prompt: "Which animal is the crow?",
-          image: { src: "./images/animals/crow-placeholder.png", alt: "Crow photo placeholder" },
-          choices: ["Crow", "Parakeet"],
-          correctChoice: "Crow",
+          id: "identify-dog-1",
+          prompt: "Which animal is the dog?",
+          image: { src: "./images/animals/dog-mcpig.jpg", alt: "Dog" },
+          choices: ["Dog", "Cat"],
+          correctChoice: "Dog",
         },
       ],
     },
@@ -48,11 +76,11 @@ const fallbackModel = {
       subtitle: "Play the sound and choose",
       activities: [
         {
-          id: "sound-lion-1",
+          id: "sound-dog-1",
           prompt: "Press the sound button. Which animal is making this sound?",
-          audio: { src: "./audio/animals/lion-roar-placeholder.mp3", label: "Lion roar" },
-          choices: ["Lion", "Cow"],
-          correctChoice: "Lion",
+          audio: { src: "./audio/animals/dog-bark-kwahmah-277058.mp3", label: "Dog bark" },
+          choices: ["Dog", "Cat"],
+          correctChoice: "Dog",
         },
       ],
     },
@@ -92,7 +120,7 @@ const fallbackModel = {
         {
           id: "safety-rattlesnake-1",
           prompt: "If you see a rattlesnake, what should you do?",
-          image: { src: "./images/ui/media-placeholder.svg", alt: "Rattlesnake image" },
+          image: { src: "./images/animals/rattlesnake-zionnps.jpg", alt: "Rattlesnake" },
           choices: ["Stay back and tell a grown-up", "Try to touch it"],
           correctChoice: "Stay back and tell a grown-up",
           cautionTone: true,
@@ -103,11 +131,26 @@ const fallbackModel = {
 };
 
 async function loadFromJson() {
-  const response = await fetch("./data/game-content.json", { cache: "no-cache" });
-  if (!response.ok) {
-    throw new Error(`Could not load content JSON (${response.status})`);
+  const candidates = [
+    new URL("./data/game-content.json", window.location.href).toString(),
+    new URL("./data/game-content.json", document.baseURI).toString(),
+    `${window.location.origin}/StacysGames/Anna-Ruth-Learning-Adventure-V2/data/game-content.json`,
+  ];
+
+  const errors = [];
+  for (const url of candidates) {
+    try {
+      const response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) {
+        errors.push(`${url} => HTTP ${response.status}`);
+        continue;
+      }
+      return await response.json();
+    } catch (error) {
+      errors.push(`${url} => ${error.message}`);
+    }
   }
-  return response.json();
+  throw new Error(`Could not load content JSON. ${errors.join(" | ")}`);
 }
 
 export async function loadGameModel() {
