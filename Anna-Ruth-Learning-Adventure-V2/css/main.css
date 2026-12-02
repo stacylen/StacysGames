@@ -89,7 +89,7 @@ h1 {
 
 .activity-panel {
   margin-top: 0.8rem;
-  background: var(--panel);
+  background: linear-gradient(170deg, #fffdfa, #ffffff);
   border-radius: 1rem;
   box-shadow: var(--shadow);
   padding: 0.8rem;
@@ -125,17 +125,82 @@ h1 {
   margin-top: 0.8rem;
 }
 
+.activity-nav {
+  margin-top: 0.7rem;
+  display: flex;
+  justify-content: center;
+}
+
+.activity-counter {
+  margin: 0;
+  text-align: center;
+  font-weight: 900;
+  font-size: clamp(1.05rem, 3.2vw, 1.3rem);
+  color: #23395d;
+  background: #e9f4ff;
+  border: 0.18rem solid #b6dcff;
+  border-radius: 999px;
+  padding: 0.2rem 0.95rem;
+}
+
 .prompt {
   margin: 0 0 0.7rem;
-  font-size: clamp(1.15rem, 3.6vw, 1.4rem);
+  font-size: clamp(1.25rem, 4vw, 1.65rem);
   font-weight: 800;
+  color: #273469;
 }
 
 .media-stage {
   border-radius: 1rem;
-  background: #f3fbff;
-  border: 0.2rem solid #bae4ff;
-  padding: 0.7rem;
+  background: linear-gradient(180deg, #fff6cf, #ebf8ff);
+  border: 0.24rem solid #ffcf6e;
+  padding: 0.85rem;
+  min-height: 52dvh;
+}
+
+.counting-gallery {
+  display: grid;
+  gap: 0.8rem;
+  margin-bottom: 0.4rem;
+}
+
+.counting-card {
+  background: linear-gradient(160deg, #fffef4, #e6f8ff);
+  border: 0.24rem solid #ffba49;
+  border-radius: 1.1rem;
+  padding: 0.5rem;
+  min-height: 13.5rem;
+  display: grid;
+  place-items: center;
+  animation: cardFloat 2.8s ease-in-out infinite;
+  box-shadow: 0 8px 18px rgba(35, 57, 93, 0.16);
+}
+
+.counting-card:nth-child(2n) {
+  animation-delay: 120ms;
+}
+
+.counting-card:nth-child(3n) {
+  animation-delay: 220ms;
+}
+
+.counting-card img {
+  width: 100%;
+  max-height: 12.2rem;
+  object-fit: contain;
+  border-radius: 0.7rem;
+  background: #fff;
+}
+
+.counting-gallery.count-1,
+.counting-gallery.count-2,
+.counting-gallery.count-3 {
+  grid-template-columns: 1fr;
+}
+
+.counting-gallery.count-4,
+.counting-gallery.count-5 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 #activityImage {
@@ -184,6 +249,25 @@ h1 {
   box-shadow: var(--shadow);
 }
 
+.counting-mode .media-stage {
+  background: linear-gradient(165deg, #fff0be, #dff3ff);
+  border-color: #ffba49;
+}
+
+.counting-mode .prompt {
+  font-size: clamp(1.35rem, 4.6vw, 1.9rem);
+  color: #23395d;
+  text-wrap: balance;
+}
+
+.counting-mode .choice-button {
+  min-height: 5.8rem;
+  font-size: clamp(1.5rem, 5.4vw, 2rem);
+  background: linear-gradient(165deg, #fff79c, #ffd45e);
+  color: #1f2b38;
+  border: 0.18rem solid #ffb81c;
+}
+
 .choice-button.correct {
   background: linear-gradient(160deg, #d8ffe1, #8ff0b1);
 }
@@ -219,6 +303,52 @@ h1 {
   to {
     transform: translateY(-11rem) scale(1.2);
     opacity: 0;
+  }
+}
+
+@keyframes cardFloat {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.activity-panel.success-pop {
+  animation: successPulse 360ms ease-out;
+}
+
+.activity-panel.question-advance {
+  animation: questionSlide 220ms ease-in;
+}
+
+@keyframes successPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(255, 202, 58, 0);
+  }
+  50% {
+    transform: scale(1.01);
+    box-shadow: 0 0 0.9rem rgba(255, 202, 58, 0.7);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: var(--shadow);
+  }
+}
+
+@keyframes questionSlide {
+  from {
+    opacity: 0.28;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 

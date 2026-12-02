@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Milestone 2 Photo Review</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5fbff;
+        --card: #ffffff;
+        --ink: #1d2a35;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      }
+      .shell {
+        max-width: 62rem;
+        margin: 0 auto;
+        padding: 1rem;
+      }
+      h1 {
+        margin: 0 0 0.4rem;
+      }
+      p {
+        margin: 0 0 1rem;
+      }
+      .grid {
+        display: grid;
+        gap: 0.8rem;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+      }
+      .card {
+        background: var(--card);
+        border-radius: 0.9rem;
+        padding: 0.75rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+      }
+      .card h2 {
+        margin: 0 0 0.6rem;
+        font-size: 1.15rem;
+      }
+      .photo {
+        width: 100%;
+        max-height: 16rem;
+        object-fit: contain;
+        background: #fff;
+        border-radius: 0.7rem;
+      }
+      .fallback {
+        min-height: 8rem;
+        display: none;
+        place-items: center;
+        text-align: center;
+        border-radius: 0.7rem;
+        padding: 0.8rem;
+        background: repeating-linear-gradient(
+          -45deg,
+          #e8f6ff,
+          #e8f6ff 0.8rem,
+          #d8efff 0.8rem,
+          #d8efff 1.6rem
+        );
+        font-weight: 700;
+      }
+      .card.missing .photo {
+        display: none;
+      }
+      .card.missing .fallback {
+        display: grid;
+      }
+      .card.pending .fallback {
+        display: grid;
+      }
+      @media (min-width: 700px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <h1>Milestone 2 Photo Review (All Requested Animals)</h1>
+      <p>This page is for visual QA before merge.</p>
+      <section class="grid">
+        <article class="card">
+          <h2>Dog</h2>
+          <img class="photo" src="./images/animals/dog-mcpig.jpg" alt="Dog" />
+          <div class="fallback">Image missing.</div>
+        </article>
+        <article class="card">
+          <h2>Cat</h2>
+          <img class="photo" src="./images/animals/cat-domestic-portrait.jpg" alt="Cat" />
+          <div class="fallback">Image missing.</div>
+        </article>
+        <article class="card">
+          <h2>Lion</h2>
+          <img class="photo" src="./images/animals/lion-african-tasshu113.jpg" alt="Lion" />
+          <div class="fallback">Image missing.</div>
+        </article>
+        <article class="card">
+          <h2>Crow (user-supplied)</h2>
+          <img class="photo" src="./images/animals/user-supplied/crow-user-supplied.jpg" alt="Crow (user-supplied)" />
+          <div class="fallback">Crow photo file is not present yet.</div>
+        </article>
+        <article class="card">
+          <h2>Elephant</h2>
+          <img class="photo" src="./images/animals/elephant-averain.jpg" alt="Elephant" />
+          <div class="fallback">Image missing.</div>
+        </article>
+        <article class="card">
+          <h2>Cow</h2>
+          <img class="photo" src="./images/animals/cow-orangeaurochs.jpg" alt="Cow" />
+          <div class="fallback">Image missing.</div>
+        </article>
+        <article class="card">
+          <h2>Horse</h2>
+          <img class="photo" src="./images/animals/horse-marilynjane.jpg" alt="Horse" />
+          <div class="fallback">Image missing.</div>
+        </article>
+        <article class="card">
+          <h2>Donkey</h2>
+          <img class="photo" src="./images/animals/donkey-city-of-toronto.jpg" alt="Donkey" />
+          <div class="fallback">Image missing.</div>
+        </article>
+        <article class="card">
+          <h2>Chicken</h2>
+          <img class="photo" src="./images/animals/chicken-archer10.jpg" alt="Chicken" />
+          <div class="fallback">Image missing.</div>
+        </article>
+        <article class="card">
+          <h2>Turkey</h2>
+          <img class="photo" src="./images/animals/turkey-lwolfartist.jpg" alt="Turkey" />
+          <div class="fallback">Image missing.</div>
+        </article>
+        <article class="card">
+          <h2>Rattlesnake</h2>
+          <img class="photo" src="./images/animals/rattlesnake-zionnps.jpg" alt="Rattlesnake" />
+          <div class="fallback">Image missing.</div>
+        </article>
+      </section>
+    </main>
+    <script>
+      document.querySelectorAll(".card").forEach((card) => {
+        const img = card.querySelector("img");
+        if (!img) {
+          return;
+        }
+        img.addEventListener("error", () => card.classList.add("missing"));
+      });
+    </script>
+  </body>
+</html>
